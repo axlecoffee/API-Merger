@@ -1,0 +1,18 @@
+services:
+  api-merger:
+    build: .
+    container_name: api-merger
+    restart: unless-stopped
+    ports:
+      - "5185:5185"
+    volumes:
+      - ./config.json:/app/config.json:ro
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5185
+    networks:
+      - api-network
+
+networks:
+  api-network:
+    driver: bridge
