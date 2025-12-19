@@ -160,10 +160,10 @@ func fetchAPI(url string, originalHeaders http.Header) CubelifyResponse {
 	if err != nil {
 		return errorResponse(fmt.Sprintf("request creation failed: %v", err))
 	}
-
+	req.Header.Set("User-Agent", "Mozilla/5.0 (net/http; API-Merger/1.0) axlecoffee/3.7.8")
 	for key, values := range originalHeaders {
 		lowerKey := strings.ToLower(key)
-		if lowerKey == "host" || lowerKey == "accept-encoding" {
+		if lowerKey == "host" || lowerKey == "accept-encoding" || lowerKey == "user-agent" {
 			continue
 		}
 		for _, v := range values {
